@@ -1,0 +1,43 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# IDEs and editors
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Internal Agent folder (Antigravity logs/artifacts)
+brain/
+
+# Frontend builds and dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.local
+
+# Frontend secrets/environment variables (Do not commit API keys/tokens!)
+frontend/.env
+frontend/.env.development.local
+frontend/.env.local
+frontend/.env.production.local
+frontend/.env.test.local
+
+# Backend builds and dependencies
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/build/
+backend/.apt_generated
+backend/.classpath
+backend/.factorypath
+backend/.project
+backend/.settings
+backend/.springBeans
+backend/.sts4-cache
+backend/nbproject/private/
+backend/nbbuild/
+backend/dist/
+backend/nbdist/
+backend/.nb-gradle/
