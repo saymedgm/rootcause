@@ -17,7 +17,7 @@ import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
 import { isSupabaseConfigured, supabase } from './supabaseClient';
 
-const API_BASE = 'http://localhost:8080/api/posts';
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8080/api/posts';
 
 const modules = {
   toolbar: {
