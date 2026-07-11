@@ -38,8 +38,10 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // Allow browser CORS preflight requests
                 .requestMatchers(CorsUtils::isPreFlightRequest).permitAll()
-                    .requestMatchers("/error").permitAll()
-                            // Public read paths
+                .requestMatchers("/error").permitAll()
+                // Health check path
+                .requestMatchers(HttpMethod.GET, "/health").permitAll()
+                // Public read paths
                 .requestMatchers(HttpMethod.GET, "/api/posts", "/api/posts/*").permitAll()
                 // Authenticated write paths
                 .requestMatchers(HttpMethod.POST, "/api/posts").authenticated()
