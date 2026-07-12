@@ -809,4 +809,78 @@ main {
   display: block;
 }
 
+/* Footer Styling */
+.footer {
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(8, 12, 20, 0.8);
+  backdrop-filter: blur(12px);
+  padding: 1.5rem 0;
+  margin-top: 4rem;
+  width: 100%;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-text {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.footer-divider {
+  color: var(--border-color);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+}
+
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.02);
+  transition: all 0.2s ease-in-out;
+}
+
+.footer-link:hover {
+  color: #0077b5; /* LinkedIn blue */
+  border-color: rgba(0, 119, 181, 0.4);
+  background-color: rgba(0, 119, 181, 0.05);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-text {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .footer-divider {
+    display: none;
+  }
+}
+
+
 
