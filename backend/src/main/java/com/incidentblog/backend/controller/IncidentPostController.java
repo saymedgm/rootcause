@@ -35,9 +35,24 @@ public class IncidentPostController {
     public ResponseEntity<IncidentPost> createPost(
             @Valid @RequestBody IncidentPost post,
             @org.springframework.security.core.annotation.AuthenticationPrincipal org.springframework.security.oauth2.jwt.Jwt jwt) {
-        String email = jwt.getClaimAsString("email");
-        if (email != null) {
-            post.setAuthor(email);
+        String authorName = null;
+        Object metadataObj = jwt.getClaim("user_metadata");
+        if (metadataObj instanceof java.util.Map) {
+            java.util.Map<?, ?> metadata = (java.util.Map<?, ?>) metadataObj;
+            if (metadata.get("full_name") instanceof String) {
+                authorName = (String) metadata.get("full_name");
+            } else if (metadata.get("name") instanceof String) {
+                authorName = (String) metadata.get("name");
+            }
+        }
+        if (authorName == null) {
+            authorName = jwt.getClaimAsString("name");
+        }
+        if (authorName == null) {
+            authorName = jwt.getClaimAsString("email");
+        }
+        if (authorName != null) {
+            post.setAuthor(authorName);
         }
         IncidentPost createdPost = service.createPost(post);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdPost);

@@ -417,6 +417,16 @@ function App() {
     });
   };
 
+  const formatAuthor = (author) => {
+    if (!author) return '';
+    // If it's an email address, extract the username part and prefix it with @
+    if (author.includes('@')) {
+      return `@${author.split('@')[0]}`;
+    }
+    // If it's already a full name or other string, return it as is
+    return author;
+  };
+
   return (
     <div>
       {/* Header */}
@@ -568,7 +578,7 @@ function App() {
                     <div className="card-footer">
                       <div className="card-author">
                         <User size={14} />
-                        <span>@{post.author}</span>
+                        <span>{formatAuthor(post.author)}</span>
                       </div>
                       
                       <div className="card-actions">
@@ -643,7 +653,7 @@ function App() {
               <div className="modal-meta-bar">
                 <div className="meta-item">
                   <User size={16} />
-                  <span>Reported by <strong>@{selectedPost.author}</strong></span>
+                  <span>Reported by <strong>{formatAuthor(selectedPost.author)}</strong></span>
                 </div>
                 <div className="meta-item">
                   <Calendar size={16} />
