@@ -438,7 +438,9 @@ function App() {
                     alt="avatar" 
                     style={{ width: '28px', height: '28px', borderRadius: '50%', border: '1px solid var(--border-color)' }}
                   />
-                  <span style={{ fontFamily: 'var(--font-mono)' }}>{session.user.email}</span>
+                  <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 500, color: 'var(--text-main)' }}>
+                    {session.user.user_metadata?.full_name || session.user.user_metadata?.name || session.user.email}
+                  </span>
                 </div>
                 <button className="btn btn-secondary" onClick={handleSignOut} style={{ padding: '0.5rem 1rem', fontSize: '0.8rem', borderRadius: 'var(--radius-sm)' }}>
                   Sign Out
