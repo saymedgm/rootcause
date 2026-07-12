@@ -602,7 +602,7 @@ function App() {
           </div>
           <div className="footer-links">
             <a 
-              href="https://www.linkedin.com/in/deepak-mohnani/" 
+              href="https://www.linkedin.com/in/deepak-mohnani-a8843b191" 
               target="_blank" 
               rel="noopener noreferrer"
               className="footer-link"
