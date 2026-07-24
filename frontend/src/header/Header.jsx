@@ -115,7 +115,7 @@ const Header = () => {
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
-          {!session ? (
+          {session ? (
             <>
               <div
                 style={{
@@ -174,10 +174,9 @@ const Header = () => {
                   }}
                   className="hide-on-mobile"
                 >
-                  {/* {session.user.user_metadata?.full_name ||
+                  {session.user.user_metadata?.full_name ||
                     session.user.user_metadata?.name ||
-                    session.user.email} */}
-                  'test'
+                    session.user.email}
                 </span>
               </div>
               <button
