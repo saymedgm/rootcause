@@ -98,7 +98,7 @@ const Header = () => {
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
       addToast("Signed out successfully!", "success");
-      window.location.hash = "#/"; // Go back to dashboard on sign out
+      window.location.hash = "#/"; //Go back to dashboard on sign out
     } catch (err) {
       console.error(err);
       addToast("Sign-out failed: " + err.message, "error");
